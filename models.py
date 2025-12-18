@@ -28,7 +28,7 @@ class Author(Base):
     __tablename__ = "authors"
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True)
-    bio = Column(String)
+    bio = Column(String, nullable=True, default=None)
     books = relationship("Book", secondary="book_authors", back_populates="authors")
 
 class Genre(Base):
